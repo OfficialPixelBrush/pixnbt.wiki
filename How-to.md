@@ -1,0 +1,90 @@
+This page will serve as a basic guide on how to use PixNBT.
+
+A single tag is fairly easy to create, and all tags follow the same basic structure for creating.
+
+# Rules of a tag
+1. All tags require a name, though an empty string can be passed as well
+2. All tags have a Read and Write function
+3. All tags are `shared_ptr`s
+
+# Creating a root tag
+Lets create an initial root tag.
+```cpp
+auto root = std::make_shared<CompoundTag>("");
+```
+```cpp
+std::shared_ptr<CompoundTag> root = std::make_shared<CompoundTag>("");
+```
+Both of these ways of doing it are valid, though using `auto` is easier.
+
+A root tag to attach other tags onto is always necessary, unless a file is only supposed to contain a singular tag.
+
+# Creating a child tag
+Another tag can be created in a similar fashion. Here are a few examples.
+```cpp
+auto seed = std::make_shared<LongTag>("RandomSeed",8703966663084738725);
+auto spawn = std::make_shared<IntTag>("SpawnY", 64);
+auto levelName = std::make_shared<StringTag>("LevelName", "world");
+auto thunderTime = std::make_shared<ByteTag>("thunderTime", 26271);
+```
+
+These tags can from there be attached to either a list or compound tag.
+For example, we can put all of these tags onto the root tag as follows.
+```cpp
+root->Put(seed);
+root->Put(spawn);
+root->Put(levelName);
+root->Put(thunderTime);
+```
+
+Alternatively, the tags can be created and directly put into the parent tag.
+```cpp
+root->Put(std::make_shared<LongTag>("RandomSeed",8703966663084738725));
+root->Put(std::make_shared<IntTag>("SpawnY", 64));
+root->Put(std::make_shared<StringTag>("LevelName", "world"));
+root->Put(std::make_shared<ByteTag>("thunderTime", 26271));
+```
+
+# Writing to a file
+Tags all have a `Write` function built into them, which serializes their data into a passed binary stream.
+```cpp
+std::ostringstream buffer(std::ios::binary);
+tag->Write(buffer,true);
+```
+
+A simplified way to do this is by using `NbtWriteToFile`.
+```cpp
+NbtWriteToFile("file.dat",root);
+```
+To get an uncompressed output, you can disable the `compress` flag (`true` by default).
+**Most NBT editors cannot parse these!**
+```cpp
+NbtWriteToFile("file.nbt",root,false);
+```
+
+This should create a file called `file.dat` which, when inspected with NbtExplorer, looks like this.
+![image](https://github.com/user-attachments/assets/3a252f8b-a06e-497b-afe2-438de6380ea1)
+
+# Reading from a file
+Tags all have a `Read` function built into them, which serializes their data into a passed binary stream.
+```cpp
+auto readRoot = NbtReadFromFile("file.dat");
+```
+This too has the ability to read uncompressed data.
+To read uncompressed data, you can disable the `compressed` flag (`true` by default).
+```cpp
+auto readRoot = NbtReadFromFile("file.nbt", false);
+```
+
+From here you can check what data you've read by running `NbtPrintData` on the root tag.
+```cpp
+readRoot->NbtPrintData();
+```
+The result of this should look something like this.
+```
+(Compound) : 4
+        (Long) RandomSeed: 8703966663084738725
+        (Int) SpawnY: 64
+        (String) LevelName: world (5)
+        (Byte) thunderTime: -97
+```
