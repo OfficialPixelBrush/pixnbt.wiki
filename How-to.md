@@ -1,11 +1,11 @@
-This page will serve as a basic guide on how to use PixNBT.
+This page will serve as a basic guide on how to use **PixNBT**.
 
 A single tag is fairly easy to create, and all tags follow the same basic structure for creating.
 
 # Rules of a tag
 1. All tags require a name, though an empty string can be passed as well
-2. All tags have a Read and Write function
-3. All tags are `shared_ptr`s
+2. All tags have a `Read` and `Write` function
+3. All tags are `shared_ptr`
 
 # Creating a root tag
 Lets create an initial root tag.
@@ -17,7 +17,7 @@ std::shared_ptr<CompoundTag> root = std::make_shared<CompoundTag>("");
 ```
 Both of these ways of doing it are valid, though using `auto` is easier.
 
-A root tag to attach other tags onto is always necessary, unless a file is only supposed to contain a singular tag.
+A root tag to attach other tags onto is always necessary, unless a file is only supposed to contain a singular tag, though this doesn't seem to be supported by any NBT Editor. Additionally, this root tag is usually a Compound tag.
 
 # Creating a child tag
 Another tag can be created in a similar fashion. Here are a few examples.
