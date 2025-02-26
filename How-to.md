@@ -42,7 +42,7 @@ Alternatively, the tags can be created and directly put into the parent tag.
 root->Put(std::make_shared<LongTag>("RandomSeed",8703966663084738725));
 root->Put(std::make_shared<IntTag>("SpawnY", 64));
 root->Put(std::make_shared<StringTag>("LevelName", "world"));
-root->Put(std::make_shared<ByteTag>("thunderTime", 26271));
+root->Put(std::make_shared<ByteTag>("thunderTime", -97));
 ```
 
 # Writing to a file
