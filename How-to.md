@@ -25,7 +25,7 @@ Another tag can be created in a similar fashion. Here are a few examples.
 auto seed = std::make_shared<LongTag>("RandomSeed",8703966663084738725);
 auto spawn = std::make_shared<IntTag>("SpawnY", 64);
 auto levelName = std::make_shared<StringTag>("LevelName", "world");
-auto thunderTime = std::make_shared<ByteTag>("thunderTime", 26271);
+auto thunderTime = std::make_shared<ByteTag>("thunderTime", -97);
 ```
 
 These tags can from there be attached to either a list or compound tag.
