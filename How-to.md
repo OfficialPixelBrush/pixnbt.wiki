@@ -89,3 +89,29 @@ The result of this should look something like this.
         (String) LevelName: world (5)
         (Byte) thunderTime: -97
 ```
+
+From here, Compound and List tags support searching for tags.
+This can be done via
+```cpp
+auto root = std::dynamic_pointer_cast<CompoundTag>(NbtReadFromFile(entryPath));
+auto seed = std::dynamic_pointer_cast<LongTag>(root->Get("RandomSeed"));
+auto spawn = std::dynamic_pointer_cast<IntTag>(root->Get("SpawnY"));
+auto levelName = std::dynamic_pointer_cast<StringTag>(root->Get("LevelName"));
+auto thunderTime = std::dynamic_pointer_cast<ByteTag>(root->Get("thunderTime"));
+```
+
+*Note: Since list tags do not store the name of an individual tag, an index is used instead.*
+```cpp
+// Get the players saved position
+std::shared_ptr<ListTag> posList = std::dynamic_pointer_cast<ListTag>(root->Get("Pos"));
+auto posX = std::dynamic_pointer_cast<DoubleTag>(posList->Get(0));
+auto posY = std::dynamic_pointer_cast<DoubleTag>(posList->Get(1));
+auto posZ = std::dynamic_pointer_cast<DoubleTag>(posList->Get(2));
+```
+
+# Retrieving tag data
+Since tags are `shared_ptr`, one cannot get their contained data directly. Instead `GetData()` must be used.
+```cpp
+// This should print "world" to the console!
+std::cout << levelName->GetData() << std::endl;
+```
