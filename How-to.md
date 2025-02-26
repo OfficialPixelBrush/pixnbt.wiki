@@ -63,6 +63,7 @@ NbtWriteToFile("file.nbt",root,false);
 ```
 
 This should create a file called `file.dat` which, when inspected with NbtExplorer, looks like this.
+
 ![image](https://github.com/user-attachments/assets/3a252f8b-a06e-497b-afe2-438de6380ea1)
 
 # Reading from a file
