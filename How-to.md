@@ -57,7 +57,6 @@ A simplified way to do this is by using `NbtWriteToFile`.
 NbtWriteToFile("file.dat",root);
 ```
 To get an uncompressed output, you can disable the `compress` flag (`true` by default).
-**Most NBT editors cannot parse these!**
 ```cpp
 NbtWriteToFile("file.nbt",root,false);
 ```
