@@ -71,27 +71,35 @@ std::ostringstream buffer(std::ios::binary);
 tag->Write(buffer,true);
 ```
 
-A simplified way to do this is by using `NbtWriteToFile`.
+A simplified way to do this is by using `NbtWrite`.
 ```cpp
-NbtWriteToFile("file.dat",root);
+std::ofstream writeFile("file.dat", std::ios::binary);
+NbtWrite(writeFile,root);
+writeFile.close();
 ```
 To choose the compression format, use the provided Enums. `NBZ_GZIP`, `NBT_ZLIB` and `NBT_UNCOMPRESSED` are valid.
 ```cpp
-NbtWriteToFile("file.nbt",root,NBT_ZLIB);
+std::ofstream writeFile("file.dat", std::ios::binary);
+NbtWrite(writeFile,root,NBT_ZLIB);
+writeFile.close();
 ```
 
-This should create a file called `file.nbt` which, when inspected with NBTExplorer, looks like this.
+This should create a file called `file.dat` which, when inspected with NBTExplorer, looks like this.
 
 ![image](https://github.com/user-attachments/assets/3a252f8b-a06e-497b-afe2-438de6380ea1)
 
 # Reading from a file
-Tags all have a `Read` function built into them, which serializes their data into a passed binary stream. For simplicity there's also `NbtReadFromFile`, which serves the same purpose as `NbtWriteToFile`. By default `NbtReadFromFile` will assume a file has been Gzip compressed.
+Tags all have a `Read` function built into them, which serializes their data into a passed binary stream. For simplicity there's also `NbtRead`, which serves the same purpose as `NbtWrite`. By default `NbtRead` will assume a stream has been Gzip compressed.
 ```cpp
-auto readRoot = NbtReadFromFile("file.dat");
+std::ifstream readFile("file.dat", std::ios::binary);
+auto readRoot = NbtRead(readFile);
+readFile.close();
 ```
 To use another algorithm, pass the same Enum value.
 ```cpp
-auto readRoot = NbtReadFromFile("file.nbt", NBT_ZLIB);
+std::ifstream readFile("file.dat", std::ios::binary);
+auto readRoot = NbtRead(readFile, NBT_ZLIB);
+readFile.close();
 ```
 
 From here you can check what data you've read by running `NbtPrintData` on the root tag.
