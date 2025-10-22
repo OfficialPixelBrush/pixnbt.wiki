@@ -126,6 +126,14 @@ auto posY = std::dynamic_pointer_cast<DoubleTag>(posList->Get(1));
 auto posZ = std::dynamic_pointer_cast<DoubleTag>(posList->Get(2));
 ```
 
+Alternatively, you can just get all contained Tags of the List.
+```cpp
+auto posListTags = posList->GetTags();
+for (auto tag : posListTags) {
+    tag->NbtPrintData();
+}
+```
+
 # Retrieving tag data
 Since tags are `shared_ptr`, one cannot get their contained data directly. Instead `GetData()` must be used.
 ```cpp
