@@ -25,6 +25,7 @@ A single tag is fairly easy to create, and all tags follow the same basic struct
 1. All tags require a name, though an empty string can be passed as well
 2. All tags have a `Read` and `Write` function
 3. All tags are `shared_ptr`
+4. All numeric tags (`Byte`, `Short`, `Integer`, `Long`) are signed
 
 # Creating a root tag
 Lets create an initial root tag.
@@ -74,13 +75,13 @@ tag->Write(buffer,true);
 A simplified way to do this is by using `NbtWrite`.
 ```cpp
 std::ofstream writeFile("file.dat", std::ios::binary);
-NbtWrite(writeFile,root);
+NbtWrite(writeFile, root);
 writeFile.close();
 ```
 To choose the compression format, use the provided Enums. `NBZ_GZIP`, `NBT_ZLIB` and `NBT_UNCOMPRESSED` are valid.
 ```cpp
 std::ofstream writeFile("file.dat", std::ios::binary);
-NbtWrite(writeFile,root,NBT_ZLIB);
+NbtWrite(writeFile, root, NBT_ZLIB);
 writeFile.close();
 ```
 
