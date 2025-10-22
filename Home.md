@@ -117,13 +117,13 @@ auto levelName = std::dynamic_pointer_cast<StringTag>(root->Get("LevelName"));
 auto thunderTime = std::dynamic_pointer_cast<ByteTag>(root->Get("thunderTime"));
 ```
 
-*Note: Since list tags do not store the name of an individual tag, an index is used instead.*
+*Note: Since list tags do not store the name of an individual tag, an index is used instead, though this index is based on the order the list was written to.*
 ```cpp
 // Get the players saved position
 std::shared_ptr<ListTag> posList = std::dynamic_pointer_cast<ListTag>(root->Get("Pos"));
-auto posX = std::dynamic_pointer_cast<DoubleTag>(posList->Get(0));
-auto posY = std::dynamic_pointer_cast<DoubleTag>(posList->Get(1));
-auto posZ = std::dynamic_pointer_cast<DoubleTag>(posList->Get(2));
+auto posTag01 = std::dynamic_pointer_cast<DoubleTag>(posList->Get(0));
+auto posTag02 = std::dynamic_pointer_cast<DoubleTag>(posList->Get(1));
+auto posTag03 = std::dynamic_pointer_cast<DoubleTag>(posList->Get(2));
 ```
 
 Alternatively, you can just get all contained Tags of the List.
