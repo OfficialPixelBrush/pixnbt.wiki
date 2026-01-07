@@ -1,7 +1,9 @@
 How to use **PixNBT**
 
 # How to include
-As of [this commit](https://github.com/OfficialPixelBrush/pixnbt/tree/2f29247ab4ce958c63a1c5c7a29148cce3bd3e19) the library has been converted to a single header file library, similar to libraries like [`stb`](https://github.com/nothings/stb). As such, only two lines need to be added to add it to any project.
+As of [this commit](https://github.com/OfficialPixelBrush/pixnbt/tree/2f29247ab4ce958c63a1c5c7a29148cce3bd3e19) the library has been converted to a single header file library, similar to libraries like [`stb`](https://github.com/nothings/stb). As such, only two lines\* need to be added to add it to any project.
+
+*\* PixNBT relies on a few C++ libraries and libdeflate.h. Please provide these or any compatible alternatives.*
 
 ```cmake
 #define NBT_IMPLEMENTATION
@@ -60,7 +62,7 @@ root->Put(std::make_shared<ByteNbtTag>("thunderTime", -97));
 Tags all have a `Write` function built into them, which serializes their data into a passed binary stream.
 ```cpp
 std::ostringstream buffer(std::ios::binary);
-tag->Write(buffer,true);
+tag->Write(buffer, true);
 ```
 
 A simplified way to do this is by using `NbtWrite`.
