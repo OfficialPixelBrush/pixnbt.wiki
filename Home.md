@@ -1,20 +1,11 @@
 How to use **PixNBT**
 
 # How to include
-Due to how I wrote it, you'll need to add a few things to your `CMakeLists.txt`
+As of [this commit](https://github.com/OfficialPixelBrush/pixnbt/tree/2f29247ab4ce958c63a1c5c7a29148cce3bd3e19) the library has been converted to a single header file library, similar to libraries like [`stb`](https://github.com/nothings/stb). As such, only two lines need to be added to add it to any project.
 
 ```cmake
-include_directories(
-    "${PROJECT_SOURCE_DIR}/nbt"
-    "${PROJECT_SOURCE_DIR}/"
-)
-```
-
-```cmake
-add_executable(
-    "${PROJECT_SOURCE_DIR}/include/tags/tag.cpp
-    "${PROJECT_SOURCE_DIR}/include/nbt.cpp
-)
+#define NBT_IMPLEMENTATION
+#include "nbt.h"
 ```
 
 This page will serve as a basic guide on how to use **PixNBT**.
@@ -30,10 +21,10 @@ A single tag is fairly easy to create, and all tags follow the same basic struct
 # Creating a root tag
 Lets create an initial root tag.
 ```cpp
-auto root = std::make_shared<CompoundTag>("");
+auto root = std::make_shared<CompoundNbtTag>("");
 ```
 ```cpp
-std::shared_ptr<CompoundTag> root = std::make_shared<CompoundTag>("");
+std::shared_ptr<CompoundNbtTag> root = std::make_shared<CompoundNbtTag>("");
 ```
 Both of these ways of doing it are valid, though using `auto` is easier.
 
@@ -42,10 +33,10 @@ A root tag to attach other tags onto is always necessary, unless a file is only 
 # Creating a child tag
 Another tag can be created in a similar fashion. Here are a few examples.
 ```cpp
-auto seed = std::make_shared<LongTag>("RandomSeed",8703966663084738725);
-auto spawn = std::make_shared<IntTag>("SpawnY", 64);
-auto levelName = std::make_shared<StringTag>("LevelName", "world");
-auto thunderTime = std::make_shared<ByteTag>("thunderTime", -97);
+auto seed = std::make_shared<LongNbtTag>("RandomSeed",8703966663084738725);
+auto spawn = std::make_shared<IntNbtTag>("SpawnY", 64);
+auto levelName = std::make_shared<StringNbtTag>("LevelName", "world");
+auto thunderTime = std::make_shared<ByteNbtTag>("thunderTime", -97);
 ```
 
 These tags can from there be attached to either a list or compound tag.
@@ -59,10 +50,10 @@ root->Put(thunderTime);
 
 Alternatively, the tags can be created and directly put into the parent tag.
 ```cpp
-root->Put(std::make_shared<LongTag>("RandomSeed",8703966663084738725));
-root->Put(std::make_shared<IntTag>("SpawnY", 64));
-root->Put(std::make_shared<StringTag>("LevelName", "world"));
-root->Put(std::make_shared<ByteTag>("thunderTime", -97));
+root->Put(std::make_shared<LongNbtTag>("RandomSeed",8703966663084738725));
+root->Put(std::make_shared<IntNbtTag>("SpawnY", 64));
+root->Put(std::make_shared<StringNbtTag>("LevelName", "world"));
+root->Put(std::make_shared<ByteNbtTag>("thunderTime", -97));
 ```
 
 # Writing to a file
@@ -105,7 +96,7 @@ readFile.close();
 
 From here you can check what data you've read by running `NbtPrintData` on the root tag.
 ```cpp
-readRoot->NbtPrintData();
+std::cout << *readRoot;
 ```
 The result of this should look something like this.
 ```
@@ -119,27 +110,27 @@ The result of this should look something like this.
 From here, Compound and List tags support searching for tags.
 This can be done via
 ```cpp
-auto root = std::dynamic_pointer_cast<CompoundTag>(NbtReadFromFile(entryPath));
-auto seed = std::dynamic_pointer_cast<LongTag>(root->Get("RandomSeed"));
-auto spawn = std::dynamic_pointer_cast<IntTag>(root->Get("SpawnY"));
-auto levelName = std::dynamic_pointer_cast<StringTag>(root->Get("LevelName"));
-auto thunderTime = std::dynamic_pointer_cast<ByteTag>(root->Get("thunderTime"));
+auto root = std::dynamic_pointer_cast<CompoundNbtTag>(NbtReadFromFile(entryPath));
+auto seed = std::dynamic_pointer_cast<LongNbtTag>(root->Get("RandomSeed"));
+auto spawn = std::dynamic_pointer_cast<IntNbtTag>(root->Get("SpawnY"));
+auto levelName = std::dynamic_pointer_cast<StringNbtTag>(root->Get("LevelName"));
+auto thunderTime = std::dynamic_pointer_cast<ByteNbtTag>(root->Get("thunderTime"));
 ```
 
 *Note: Since list tags do not store the name of an individual tag, an index is used instead, though this index is based on the order the list was written to.*
 ```cpp
 // Get the players saved position
-std::shared_ptr<ListTag> posList = std::dynamic_pointer_cast<ListTag>(root->Get("Pos"));
-auto posTag01 = std::dynamic_pointer_cast<DoubleTag>(posList->Get(0));
-auto posTag02 = std::dynamic_pointer_cast<DoubleTag>(posList->Get(1));
-auto posTag03 = std::dynamic_pointer_cast<DoubleTag>(posList->Get(2));
+std::shared_ptr<ListNbtTag> posList = std::dynamic_pointer_cast<ListNbtTag>(root->Get("Pos"));
+auto posTag01 = std::dynamic_pointer_cast<DoubleNbtTag>(posList->Get(0));
+auto posTag02 = std::dynamic_pointer_cast<DoubleNbtTag>(posList->Get(1));
+auto posTag03 = std::dynamic_pointer_cast<DoubleNbtTag>(posList->Get(2));
 ```
 
 Alternatively, you can just get all contained Tags of the List.
 ```cpp
 auto posListTags = posList->GetTags();
 for (auto tag : posListTags) {
-    tag->NbtPrintData();
+    std::cout << *tag << "\n";
 }
 ```
 
