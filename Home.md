@@ -71,7 +71,7 @@ std::ofstream writeFile("file.dat", std::ios::binary);
 NbtWrite(writeFile, root);
 writeFile.close();
 ```
-To choose the compression format, use the provided Enums. `NBZ_GZIP`, `NBT_ZLIB` and `NBT_UNCOMPRESSED` are valid.
+To choose the compression format, use the provided Enums. `NBT_GZIP`, `NBT_ZLIB` and `NBT_UNCOMPRESSED` are valid.
 ```cpp
 std::ofstream writeFile("file.dat", std::ios::binary);
 NbtWrite(writeFile, root, NBT_ZLIB);
